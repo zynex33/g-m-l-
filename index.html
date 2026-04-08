@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gömülü Sistemler Quiz Merkezi</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="quiz-container">
+        
+        <!-- BAŞLANGIÇ EKRANI -->
+        <div id="start-screen" class="screen">
+            <h1>🔌 Gömülü Sistemler Quiz</h1>
+            <p>Gömülü sistemler mimarisi, donanım özellikleri, mikrodenetleyiciler ve Raspberry Pi konuları test edilir. (18 Soru)</p>
+            <button class="btn primary" onclick="startQuiz()">Sınava Başla</button>
+            <br>
+            <p style="font-size: 0.85rem; color: #64748b; margin-top:20px;">Developed by Antigravity AI</p>
+        </div>
+
+        <!-- SINAV EKRANI -->
+        <div id="quiz-screen" class="screen hidden">
+            <div class="header">
+                <h2 id="quiz-title">Konu Sınavı</h2>
+                <div class="progress">Soru ( <span id="current-q">1</span> / <span id="total-q">18</span> )</div>
+            </div>
+            
+            <div class="question-box" id="question-text">
+                Soru metni yükleniyor...
+            </div>
+            
+            <div class="options-container" id="options-container">
+                <!-- Seçenekler buraya js ile eklenecek -->
+            </div>
+
+            <button id="next-btn" class="btn secondary hidden" onclick="nextQuestion()">Sonraki Soru</button>
+        </div>
+
+        <!-- SONUÇ EKRANI -->
+        <div id="result-screen" class="screen hidden">
+            <h1>🎉 Sınav Tamamlandı!</h1>
+            
+            <div class="score-card">
+                <p>Toplam Soru: <br> <span style="font-size: 1.5rem; color:#f8fafc;" id="res-total">0</span></p>
+                <p>Doğru Cevap: <br> <span style="font-size: 1.5rem;" class="text-success" id="res-correct">0</span></p>
+                <p>Yanlış Cevap: <br> <span style="font-size: 1.5rem;" class="text-danger" id="res-wrong">0</span></p>
+            </div>
+
+            <div class="wrong-answers" id="wrong-answers-container">
+                <!-- Yanlışlar buraya basılacak -->
+            </div>
+
+            <button class="btn primary" onclick="location.reload()">Tekrar Çöz</button>
+        </div>
+
+    </div>
+
+    <!-- Veri Dosyası (var etiketli) -->
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
